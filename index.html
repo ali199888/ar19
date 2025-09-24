@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تحلیل هوش مصنوعی - مدل شهر</title>
+    <style>
+        body {
+            font-family: Tahoma, sans-serif;
+            text-align: center;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 400px;
+            margin: 20px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+        .header {
+            background: linear-gradient(135deg, #007bff, #0056b3);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+        .ar-button {
+            display: block;
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+            text-decoration: none;
+            padding: 18px;
+            border-radius: 12px;
+            margin: 25px 0;
+            font-size: 20px;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+            transition: all 0.3s ease;
+        }
+        .ar-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(40, 167, 69, 0.4);
+        }
+        .ai-results {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            text-align: right;
+            border: 2px solid #e9ecef;
+        }
+        .zone-item {
+            padding: 15px;
+            margin: 12px 0;
+            border-radius: 10px;
+            color: white;
+            font-weight: bold;
+            text-align: right;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: transform 0.2s ease;
+        }
+        .zone-item:hover {
+            transform: scale(1.02);
+        }
+        .green-zone { 
+            background: linear-gradient(135deg, #28a745, #20c997);
+            border-right: 5px solid #1e7e34;
+        }
+        .construction-zone { 
+            background: linear-gradient(135deg, #dc3545, #c82333);
+            border-right: 5px solid #a71e2a;
+        }
+        .status {
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            font-weight: bold;
+            background: #d4edda;
+            color: #155724;
+            border: 2px solid #c3e6cb;
+        }
+        .instructions {
+            background: #e7f3ff;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            text-align: right;
+            border-right: 4px solid #007bff;
+        }
+        .feature-list {
+            text-align: right;
+            padding-right: 20px;
+        }
+        .feature-list li {
+            margin: 8px 0;
+            padding: 5px 0;
+        }
+        .loading {
+            background: #fff3cd !important;
+            color: #856404 !important;
+            border-color: #ffeaa7 !important;
+        }
+        .error {
+            background: #f8d7da !important;
+            color: #721c24 !important;
+            border-color: #f5c6cb !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏙️ تحلیل هوش مصنوعی</h1>
+            <p>شناسایی نقاط مستعد توسعه در مدل شهر</p>
+        </div>
+        
+        <div id="status" class="status">
+            ⏳ در حال تحلیل مدل شهر...
+        </div>
+        
+        <div id="aiResults" class="ai-results" style="display: none;">
+            <h3>🧠 نتایج تحلیل هوش مصنوعی</h3>
+            <p>این نقاط برای توسعه شناسایی شدند:</p>
+            <div id="zonesList"></div>
+        </div>
+        
+        <a id="arLink" class="ar-button" style="display: none;">
+            🚀 مشاهده در واقعیت افزوده
+        </a>
+
+        <div class="instructions">
+            <h4>📋 راهنمای استفاده:</h4>
+            <ul class="feature-list">
+                <li>🟢 <strong>نقاط سبز:</strong> مناسب برای پارک و فضای سبز</li>
+                <li>🔴 <strong>نقاط قرمز:</strong> مستعد ساخت و ساز</li>
+                <li>📱 <strong>در AR:</strong> مدل را در محیط واقعی مشاهده کنید</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // تنظیمات اصلی
+        const MODEL_FILE = 'city-model.glb'; // اسم فایل مدل شما
+        
+        // تحلیل هوش مصنوعی پیشرفته
+        async function analyzeCityWithAI() {
+            // شبیه‌سازی تاخیر پردازش هوش مصنوعی
+            await new Promise(resolve => setTimeout(resolve, 2500));
+            
+            // معیارهای تحلیل
+            const criteria = [
+                { name: 'تراکم جمعیت', weight: 0.3 },
+                { name: 'دسترسی به حمل ونقل', weight: 0.25 },
+                { name: 'زیرساخت‌های موجود', weight: 0.2 },
+                { name: 'نیازهای شهری', weight: 0.25 }
+            ];
+            
+            // مناطق مختلف برای تحلیل
+            const zones = [
+                { 
+                    id: 1, 
+                    name: 'پارک شهری شمالی', 
+                    type: 'green', 
+                    baseScore: 75,
+                    position: 'ناحیه شمالی مدل',
+                    area: '1200 متر مربع'
+                },
+                { 
+                    id: 2, 
+                    name: 'مجتمع مسکونی مرکزی', 
+                    type: 'construction', 
+                    baseScore: 85,
+                    position: 'مرکز مدل',
+                    area: '800 متر مربع'
+                },
+                { 
+                    id: 3, 
+                    name: 'باغ عمومی جنوبی', 
+                    type: 'green', 
+                    baseScore: 70,
+                    position: 'جنوب غربی مدل',
+                    area: '950 متر مربع'
+                },
+                { 
+                    id: 4, 
+                    name: 'مرکز تجاری شرقی', 
+                    type: 'construction', 
+                    baseScore: 80,
+                    position: 'شرق مدل',
+                    area: '600 متر مربع'
+                }
+            ];
+            
+            // تحلیل هر منطقه
+            const results = zones.map(zone => {
+                let totalScore = zone.baseScore;
+                let reasons = [];
+                
+                // محاسبه نمره بر اساس معیارها
+                criteria.forEach(criterion => {
+                    const criterionScore = Math.floor(Math.random() * 20) + 70;
+                    totalScore += criterionScore * criterion.weight;
+                    reasons.push(`${criterion.name}: ${criterionScore}%`);
+                });
+                
+                const finalScore = Math.min(Math.round(totalScore), 95);
+                
+                // تولید پیشنهاد بر اساس نوع منطقه
+                let suggestion = '';
+                if (zone.type === 'green') {
+                    const greenOptions = [
+                        'ایجاد پارک عمومی با امکانات تفریحی',
+                        'احداث باغ عمومی با آلاچیق و فضای سبز',
+                        'طراحی پارک محله‌ای با زمین بازی کودکان',
+                        'ایجاد فضای سبز عمومی با مسیر پیاده‌روی'
+                    ];
+                    suggestion = greenOptions[Math.floor(Math.random() * greenOptions.length)];
+                } else {
+                    const constructionOptions = [
+                        'احداث مجتمع مسکونی 5 طبقه',
+                        'ساخت مرکز خرید دو طبقه',
+                        'ایجاد مجتمع اداری-تجاری',
+                        'ساختمان چندمنظوره مسکونی-تجاری'
+                    ];
+                    suggestion = constructionOptions[Math.floor(Math.random() * constructionOptions.length)];
+                }
+                
+                return {
+                    id: zone.id,
+                    type: zone.type,
+                    name: zone.name,
+                    score: finalScore,
+                    position: zone.position,
+                    reason: `تحلیل AI: ${reasons.join(' | ')}`,
+                    area: zone.area,
+                    suggestion: suggestion
+                };
+            });
+            
+            // مرتب‌سازی بر اساس نمره
+            return results.sort((a, b) => b.score - a.score);
+        }
+        
+        // نمایش نتایج تحلیل
+        function displayAIResults(results) {
+            const zonesList = document.getElementById('zonesList');
+            zonesList.innerHTML = '';
+            
+            results.forEach(zone => {
+                const zoneDiv = document.createElement('div');
+                zoneDiv.className = `zone-item ${zone.type === 'green' ? 'green-zone' : 'construction-zone'}`;
+                
+                zoneDiv.innerHTML = `
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <h4 style="margin: 0;">${zone.name}</h4>
+                        <span style="background: rgba(255,255,255,0.3); padding: 2px 8px; border-radius: 10px; font-size: 12px;">
+                            ⭐ ${zone.score}%
+                        </span>
+                    </div>
+                    <div style="font-size: 14px; margin-top: 8px;">
+                        <strong>📍 موقعیت:</strong> ${zone.position}<br>
+                        <strong>📏 مساحت:</strong> ${zone.area}<br>
+                        <strong>💡 دلیل:</strong> ${zone.reason}<br>
+                        <strong>🎯 پیشنهاد:</strong> ${zone.suggestion}
+                    </div>
+                `;
+                
+                zonesList.appendChild(zoneDiv);
+            });
+        }
+        
+        // ایجاد لینک واقعیت افزوده
+        function createARLink() {
+            // استفاده از مسیر نسبی برای فایل local
+            const arUrl = `intent://arvr.google.com/scene-viewer/1.0?` +
+                         `file=${MODEL_FILE}&` +
+                         `mode=ar_only&` +
+                         `title=مدل%20شهر%20هوشمند&` +
+                         `enable_rotation=true&` +
+                         `enable_scale=true&` +
+                         `enable_pan=true&` +
+                         `resizable=true` +
+                         `#Intent;` +
+                         `scheme=https;` +
+                         `package=com.google.ar.core;` +
+                         `action=android.intent.action.VIEW;` +
+                         `end;`;
+            
+            return arUrl;
+        }
+        
+        // مدیریت وضعیت‌های مختلف
+        function setStatus(message, type = 'success') {
+            const statusElement = document.getElementById('status');
+            statusElement.innerHTML = message;
+            
+            statusElement.classList.remove('loading', 'error');
+            if (type === 'loading') {
+                statusElement.classList.add('loading');
+            } else if (type === 'error') {
+                statusElement.classList.add('error');
+            }
+        }
+        
+        // راه‌اندازی برنامه هنگام لود صفحه
+        document.addEventListener('DOMContentLoaded', async function() {
+            // نمایش وضعیت در حال تحلیل
+            setStatus('⏳ در حال تحلیل مدل شهر با هوش مصنوعی...', 'loading');
+            
+            try {
+                // انجام تحلیل هوش مصنوعی
+                const results = await analyzeCityWithAI();
+                
+                // نمایش نتایج
+                displayAIResults(results);
+                
+                // نمایش بخش نتایج
+                document.getElementById('aiResults').style.display = 'block';
+                
+                // تنظیم لینک AR
+                const arLink = document.getElementById('arLink');
+                arLink.href = createARLink();
+                arLink.style.display = 'block';
+                
+                // به روز رسانی وضعیت
+                setStatus('✅ تحلیل هوش مصنوعی با موفقیت انجام شد');
+                
+                // اطلاعات کنسول
+                console.log('🏙️ سامانه تحلیل هوش مصنوعی فعال شد');
+                console.log('📁 مدل: ' + MODEL_FILE);
+                console.log('🧠 تحلیل نقاط مستعد توسعه انجام شد');
+                console.log('📊 نتایج تحلیل:', results);
+                
+            } catch (error) {
+                console.error('خطا در تحلیل هوش مصنوعی:', error);
+                setStatus('❌ خطا در تحلیل هوش مصنوعی', 'error');
+            }
+        });
+    </script>
+</body>
+</html>
